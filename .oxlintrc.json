@@ -1,0 +1,38 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    // Jekyll site with two vendored browser IIFEs. There is no React, JSX,
+    // ESM graph, Node program, or tsconfig, so react / jsx-a11y / import and
+    // type-aware linting (oxlint-tsgolint) are not enabled.
+    "plugins": ["eslint", "typescript", "unicorn", "oxc"],
+    "categories": {
+        "correctness": "error",
+        "suspicious": "error",
+        "perf": "error"
+    },
+    "env": {
+        "browser": true,
+        "builtin": true
+    },
+    // Jekyll writes a second copy of js/ into _site. Lint the source only.
+    "ignorePatterns": ["_site/**"],
+    "overrides": [
+        {
+            "files": ["js/html5shiv.js", "js/respond.js"],
+            "rules": {
+                // Feature-detection try/catch in these IE polyfills binds an error
+                // they intentionally ignore. Keep unused-var checking for everything else.
+                "eslint/no-unused-vars": ["error", { "caughtErrors": "none" }],
+                // Respond.js media-query regexes escape characters that are already
+                // literal in those patterns. Stripping the escapes would fork the
+                // upstream polyfill without changing behavior.
+                "eslint/no-useless-escape": "off",
+                // `if (!!min)` / `if (!!max)` in Respond.js are redundant coercions,
+                // not defects. Left as upstream wrote them.
+                "eslint/no-extra-boolean-cast": "off",
+                // Respond.js falls back to attachEvent for IE8, which has no
+                // addEventListener. The rule would delete that fallback.
+                "unicorn/prefer-add-event-listener": "off"
+            }
+        }
+    ]
+}
