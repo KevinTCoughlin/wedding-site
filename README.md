@@ -1,13 +1,14 @@
 # Wedding Site
 
 ## Overview
+
 Alison and I's wedding [website](https://ferrocoughlin.com).
 
 ## Dependencies
 
-* Jekyll
-* Bundler
-* Ruby
+- Jekyll
+- Bundler
+- Ruby
 
 ## Running the site locally
 

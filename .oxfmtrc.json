@@ -1,0 +1,16 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "ignorePatterns": [
+        // Jekyll writes generated output here. It is committed and must stay
+        // as the build produced it.
+        "_site/**",
+        // Liquid strings use double quotes inside HTML attributes, which the
+        // HTML parser rejects (`href="{{ "/css/main.css" | prepend: ... }}"`).
+        "_includes/head.html",
+        // Vendored IE polyfills. Oxfmt's default trailing commas are a syntax
+        // error in the IE versions these files exist to support, and the
+        // rewrites fork upstream html5shiv 3.7.2 and Respond.js.
+        "js/html5shiv.js",
+        "js/respond.js"
+    ]
+}
