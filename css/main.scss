@@ -51,7 +51,9 @@ h3,
 h4,
 h5,
 h6 {
-    color: #90ab76 !important;
+    // #90ab76 was 2.5:1 on the white page; this shade of the same green is
+    // 3:1, the minimum for large text.
+    color: #7d9b5f !important;
     font-family: $header-font-family !important;
 }
 
@@ -61,6 +63,20 @@ h6 {
 
 a.btn:visited {
     color: #fff;
+}
+
+// Bootstrap's #5cb85c gives white text 2.5:1. These greens give 4.6:1 and
+// more. The `a` raises specificity above Bootstrap, which loads later.
+a.btn-success {
+    background-color: #398439;
+    border-color: #398439;
+}
+
+a.btn-success:hover,
+a.btn-success:focus,
+a.btn-success:active {
+    background-color: #2d692d;
+    border-color: #2d692d;
 }
 
 // Import partials from `sass_dir` (defaults to `_sass`)
