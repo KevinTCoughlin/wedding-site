@@ -8,8 +8,9 @@
             (function () {
                 "use strict";
                 var $countdownEl = document.getElementById("countdown");
+                var weddingTime = new Date(document.querySelector("time[datetime]").dateTime);
                 setInterval(function () {
-                    var res = countdown(new Date("Aug 13 2017")).toString();
+                    var res = countdown(weddingTime).toString();
                     $countdownEl.innerText = res;
                 }, 1000);
             })();
