@@ -10,6 +10,7 @@
                 var $countdownEl = document.getElementById("countdown");
                 var weddingTime = new Date(document.querySelector("time[datetime]").dateTime);
                 setInterval(function () {
+                    if (typeof countdown !== "function") return;
                     var res = countdown(weddingTime).toString();
                     $countdownEl.innerText = res;
                 }, 1000);
