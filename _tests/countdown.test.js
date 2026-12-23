@@ -20,6 +20,8 @@ test("countdown targets the wedding time listed on the homepage", () => {
         setInterval: (tick) => tick(),
         countdown: (date) => date.toISOString(),
     });
+    // 7 PM in Issaquah, Washington (PDT), regardless of the visitor's time zone.
+    assert.equal(output.innerText, "2017-08-14T02:00:00.000Z");
     assert.equal(output.innerText, new Date(datetime).toISOString());
 });
 
