@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
 const { readFileSync } = require("node:fs");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
@@ -42,4 +43,32 @@ test("countdown ignores interval ticks before async countdown.js loads", () => {
         });
     });
     assert.equal(output.innerText, undefined);
+});
+
+test("countdown targets 7 PM PDT (2017-08-14T02:00:00.000Z) regardless of visitor timezone", () => {
+    const expectedUtc = "2017-08-14T02:00:00.000Z";
+    const probe = [
+        'const { readFileSync } = require("node:fs");',
+        'const { runInNewContext } = require("node:vm");',
+        'const datetime = readFileSync("index.html", "utf8").match(/<time datetime="([^"]+)"/)[1];',
+        'const script = readFileSync("_layouts/default.html", "utf8").match(/<script>([\\s\\S]*?)<\\/script>/)[1];',
+        "const output = {};",
+        "runInNewContext(script, {",
+        "    document: {",
+        "        getElementById: () => output,",
+        "        querySelector: () => ({ dateTime: datetime }),",
+        "    },",
+        "    setInterval: (tick) => tick(),",
+        "    countdown: (date) => date.toISOString(),",
+        "});",
+        "process.stdout.write(output.innerText);",
+    ].join("\n");
+
+    for (const tz of ["UTC", "America/New_York", "America/Los_Angeles"]) {
+        const rendered = execFileSync(process.execPath, ["-e", probe], {
+            env: { ...process.env, TZ: tz },
+            encoding: "utf8",
+        });
+        assert.equal(rendered, expectedUtc, `wrong countdown target in TZ=${tz}`);
+    }
 });
