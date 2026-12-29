@@ -77,7 +77,7 @@ test("countdown targets 7 PM PDT (2017-08-14T02:00:00.000Z) regardless of visito
 
 test("the visible wedding time matches the countdown target", () => {
     const page = readFileSync("index.html", "utf8");
-    const [, datetime, label] = page.match(/<time datetime="([^"]+)"[^>]*>([^<]+)<\/time>/);
+    const [, datetime, label] = page.match(/<time datetime="([^"]+)"[^>]*>([^<]+)<\/time\s*>/);
     const target = new Date(datetime).toLocaleTimeString("en-US", {
         timeZone: "America/Los_Angeles",
         hour: "numeric",
