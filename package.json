@@ -5,7 +5,8 @@
     "scripts": {
         "lint": "oxlint",
         "format": "oxfmt",
-        "format:check": "oxfmt --check"
+        "format:check": "oxfmt --check",
+        "test": "node --test _tests/*.test.js"
     },
     "devDependencies": {
         "oxfmt": "^0.84.0",
