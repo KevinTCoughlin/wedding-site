@@ -51,7 +51,7 @@
 </div>
 <div class="row">
     <div class="col-xm-12 col-sm-12 col-md-12 col-lg-12 text-center">
-        <time datetime="2017-08-13T19:00" title="Sun Aug 13 2017">August 13, 2017</time>
+        <time datetime="2017-08-13T19:00-07:00" title="Sun Aug 13 2017">August 13, 2017 at 7:00 PM PDT</time>
     </div>
 </div>
 <div class="row">
@@ -111,12 +111,14 @@
 </script>
     <script>
         (function () {
-            'use strict';
-            var $countdownEl = document.getElementById('countdown');
+            "use strict";
+            var $countdownEl = document.getElementById("countdown");
+            var weddingTime = new Date(document.querySelector("time[datetime]").dateTime);
             setInterval(function () {
-                var res = countdown(new Date("Aug 13 2017")).toString();
+                if (typeof countdown !== "function") return;
+                var res = countdown(weddingTime).toString();
                 $countdownEl.innerText = res;
-            }, 1000)
+            }, 1000);
         })();
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/countdown/2.6.0/countdown.min.js" type="text/javascript" async></script>
