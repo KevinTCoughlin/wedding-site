@@ -2,7 +2,13 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { test } = require("node:test");
 
-const FILES = ["index.html", "_includes/footer.html", "404.html"];
+const FILES = [
+    "index.html",
+    "_includes/footer.html",
+    "404.html",
+    "_site/index.html",
+    "_site/404.html",
+];
 
 test("grid columns use valid Bootstrap 4 base classes for narrow viewports", () => {
     for (const file of FILES) {
